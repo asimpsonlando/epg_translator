@@ -148,12 +148,17 @@ def translate_element_text(elem, parent_tag):
 
 
 
+def canonical_xml_filename(filename):
+    """Plain XML output must not retain the input compression suffix."""
+    return filename[:-3] if filename.lower().endswith(".xml.gz") else filename
+
+
 def get_filename_from_url(url):
     parsed = urlparse(url)
-    return os.path.basename(parsed.path) or f"epg_unknown.xml"
+    return canonical_xml_filename(os.path.basename(parsed.path) or "epg_unknown.xml")
 
 def get_filename_from_path(path):
-    return os.path.basename(path) or "local_epg.xml"
+    return canonical_xml_filename(os.path.basename(path) or "local_epg.xml")
 
 def load_channel_filters(filepath, header_key):
     """
